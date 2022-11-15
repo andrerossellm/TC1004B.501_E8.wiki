@@ -22,12 +22,20 @@ Ambas opciones son fáciles de agregar y solo requieren de un par de clics para 
 ![imagen](https://user-images.githubusercontent.com/92490116/201826548-18334021-0112-4df2-91fb-f3fc16030e3d.png)
 Con esto se finaliza toda la preparación que se debe realizar para la base de datos. 
 ## Acceso a la base de datos
-La información relativa al acceso de la base de datos se encuentra bajo el apartado general de la configuración del proyecto, en nuestro caso corresponde a la siguiente información: 
+La información relativa al acceso de la base de datos se encuentra bajo el apartado general de la configuración del proyecto, en nuestro caso corresponde a la siguiente información:
+ 
   apiKey: "AIzaSyC6y5rPcMl6RU7kMSaSRhd4m6ccrF0siNs",
+
   authDomain: "pipin-ca62a.firebaseapp.com",
+
   projectId: "pipin-ca62a",
+
   storageBucket: "pipin-ca62a.appspot.com",
+
   messagingSenderId: "272936523214",
+
   appId: "1:272936523214:web:87a26d7bdd965f2bd3479f",
-  measurementId: "G-9YW4HNKKNK"
+
+  measurementId: "G-9YW4HNKKNK",
+
   link: "https://pipin-ca62a-default-rtdb.firebaseio.com/"
