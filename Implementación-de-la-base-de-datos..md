@@ -1,0 +1,26 @@
+# Contenido:
+* [Acerca de Firebase](#acerca-de-firebase)
+* [¿Cómo se configuró la base de datos?](#¿cómo-se-configuró-la-base-de-datos?)
+* [Llaves de acceso](#acceso-a-la-base-de-datos)
+## Acerca de Firebase
+[Firebase](https://firebase.google.com/) de Google es una plataforma de desarrollo que ofrece herramientas accesibles para el desarrollo, implementación y monitoreo de aplicaciones, la cual aprovechamos por su capacidad de proveer un servicio de base de datos en tiempo real, de manera confiable y gratuita. De esta manera, la base de datos utilizada en el proyecto es modificable y observable de acuerdo a los preceptos del _publisher_ y el _subscriber_.
+
+## ¿Cómo se configuró la base de datos?
+Empezar a trabajar con la herramienta como lo hemos hecho es muy sencillo. Partiendo de la [pantalla inicial](https://firebase.google.com/), somos recibidos con la opción de **comenzar**:
+![imagen](https://user-images.githubusercontent.com/92490116/201823649-5fb29659-e79b-4024-b7a1-cb69ca9c97ca.png)
+Continuando con este proceso, debemos **Crear un proyecto**, lo que nos pedirá asignar un nombre, que identificará al proyecto en general. Después de continuar, otorgando los permisos requeridos, el proyecto se crea bajo nuestra cuenta y se nos redirige automáticamente a la consola.
+![imagen](https://user-images.githubusercontent.com/92490116/201824447-1dc018bc-8185-44d9-89a9-3ff174365037.png)
+Desde aquí podemos implementar las funcionalidades de nuestro interés, que se encuentran en la barra lateral, dentro de la opción de **compilación**. 
+### Realtime database
+![imagen](https://user-images.githubusercontent.com/92490116/201825327-aabc990c-2728-4164-9a7e-fe89c9a5597f.png)
+Inauguramos la base de datos con el botón indicado, aceptando la ubicación en Estados Unidos y comenzando en modo de prueba. Una vez se ha dado de alta, necesitamos modificar las reglas para habilitar la lectura y escritura de la base de datos, cabe recalcar que hay que publicar los cambios.
+![imagen](https://user-images.githubusercontent.com/92490116/201825582-393fcaac-aaeb-4de4-936d-3ece2ee21322.png) 
+### Authentication
+Después de comenzar la autenticación, debemos de dar de alta dos usuarios, uno identificado por correo y contraseña y otro anónimo para poder hacer cambios a la base de datos desde un script en python (véase Fyrebase) o desde la placa ESP32, que sería el caso anónimo. Estas configuraciones se encuentran en el siguiente apartado:
+![imagen](https://user-images.githubusercontent.com/92490116/201826397-04221cec-18a1-4c5f-9414-cd1abd58d9d5.png)
+Ambas opciones son fáciles de agregar y solo requieren de un par de clics para aceptar las condiciones, el resultado final debe ser el siguiente:
+![imagen](https://user-images.githubusercontent.com/92490116/201826548-18334021-0112-4df2-91fb-f3fc16030e3d.png)
+Con esto se finaliza toda la preparación que se debe realizar para la base de datos. 
+## Acceso a la base de datos
+La información relativa al acceso de la base de datos se encuentra bajo el apartado general de la configuración del proyecto, en nuestro caso corresponde a la siguiente información: 
+ 
