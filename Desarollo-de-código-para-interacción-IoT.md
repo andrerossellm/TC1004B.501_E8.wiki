@@ -1,2 +1,3 @@
 Para leer y escribir datos en Firebase, se desarrollaron diversos códigos con el manejo en diferentes plataformas:
-* Implementación de Python
+## Implementación de Python
+El código desarrollado en Python hace uso de la librería [Python](https://github.com/thisbejim/Pyrebase), la cual provee una interfaz de integración simple para interactuar con las características de nuestro proyecto. Utilizamos el método de database() para obtener la base de datos en tiempo real y una vez que tenemos un objeto nativo de Python, podemos loopear a través de los elementos, aplicando los métodos key() y val() para obtener las etiquetas y los valores almacenados en la base de datos. Se incluyen una serie de validaciones para realizar impresiones con unidades y formato acorde al dato representado. El código fuente está disponible en los archivos de la repo.
