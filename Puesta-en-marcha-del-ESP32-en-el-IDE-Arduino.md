@@ -8,8 +8,8 @@ Estas URLs posibilitan la descarga de la paquetería para el manejo de la placa,
 
 ![image](https://user-images.githubusercontent.com/94081159/202741626-1a45a03b-44d7-480c-8269-1f87ee0ad8f5.png)
 
-Una vez descargadas las paqueterías y addons correspondientes se deberá elegir la placa de desarrollo a utilizar desde la pestaña Herramientas>Placa>ESP32 Arduino. Para nuestro caso, la placa que estaremos utilizando es aquella etiquetada como "FireBeetle-ESP32".
+Una vez descargadas las paqueterías y addons correspondientes se deberá elegir la placa de desarrollo a utilizar desde la pestaña Herramientas>Placa>ESP32 Arduino. Para nuestro caso, la placa que estaremos utilizando será aquella etiquetada como "FireBeetle-ESP32".
 
 ![image](https://user-images.githubusercontent.com/94081159/202743007-610c75c2-f7d8-4a0c-9a1c-317bf5d01ce5.png)
 
-Para empezar a desarrollar proyectos implementando los sensores habrá que incluir las librerías necesarias, en caso de requerirlo, y definir la modalidad de los pines utilizados.
+Para empezar a desarrollar proyectos implementando los sensores habrá que incluir las librerías necesarias (Programa>Incluir Librería), en caso de requerirlo, y definir la modalidad de los pines utilizados.
