@@ -39,3 +39,5 @@ La información relativa al acceso de la base de datos se encuentra bajo el apar
   measurementId: "G-9YW4HNKKNK",
 
   link: "https://pipin-ca62a-default-rtdb.firebaseio.com/"
+## Estructura de la base de datos:
+![imagen](https://user-images.githubusercontent.com/92490116/202607069-efab1783-e622-403e-ade2-b1fb1297b06f.png)
