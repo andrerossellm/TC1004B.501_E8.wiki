@@ -6,6 +6,6 @@ IMAGEN AQUI DE LA MADRE DEL LINK
 
 Estas URLs posibilitan la descarga de la librería para el manejo de la placa, para lo que iremos a Herramientas>Dispositivo>Administrador de dispositivos y buscaremos por el código esp32 para encontrar la opción que necesitamos descargar. 
 
-IMAGEN AQUI DE LA LIBRERIA EN EL ADMINISTRADOR DE DISPOSITIVOS
+![image](https://user-images.githubusercontent.com/94081159/202741626-1a45a03b-44d7-480c-8269-1f87ee0ad8f5.png)
 
 
