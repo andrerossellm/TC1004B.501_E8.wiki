@@ -2,6 +2,7 @@
 * [Acerca de Firebase](#acerca-de-firebase)
 * [¿Cómo se configuró la base de datos?](#¿cómo-se-configuró-la-base-de-datos?)
 * [Llaves de acceso](#acceso-a-la-base-de-datos)
+
 ## Acerca de Firebase
 [Firebase](https://firebase.google.com/) de Google es una plataforma de desarrollo que ofrece herramientas accesibles para el desarrollo, implementación y monitoreo de aplicaciones, la cual aprovechamos por su capacidad de proveer un servicio de base de datos en tiempo real, de manera confiable y gratuita. De esta manera, la base de datos utilizada en el proyecto es modificable y observable de acuerdo a los preceptos del _publisher_ y el _subscriber_.
 
