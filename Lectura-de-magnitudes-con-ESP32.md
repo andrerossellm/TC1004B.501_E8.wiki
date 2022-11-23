@@ -1,12 +1,15 @@
 # Contenido:
-* [Sensor de distancia](#acerca-de-sensor-de-distancia)
-* [Sensor de flama](#acerca-de-sensor-de-flama)
-* [Sensor de temperatura y humedad](#acerca-de-sensor-de-temperatura-y-humedad)
-* [Sensor de movimiento](#acerca-de-sensor-de-movimiento)
+* [Sensor de distancia](#sensor-de-distancia)
+* [Sensor de flama](#sensor-de-flama)
+* [Sensor de temperatura y humedad](#sensor-de-temperatura-y-humedad)
+* [Sensor de movimiento](#sensor-de-movimiento)
 
 ## Sensor de distancia
-Para realizar la medición de la distancia comprendida entre el conjunto de sensores y el objeto de interés se empleó el componente HC-SR04. Este, junto con el código correspondiente y la definición de los pines en la placa de desarrollo, proporciona un valor de interpretación numérica al registrar el tiempo que tarda una señal ultrasónica emitida en rebotar y ser captada por un receptor. A continuación se incluye fragmento de código necesario para la obtención de la distancia en centímetros.
-```arduino
+Para realizar la medición de la distancia comprendida entre el conjunto de sensores y el objeto de interés se empleó el componente HC-SR04. 
+![imagen](https://www.qbprofe.com/wp-content/uploads/2021/11/ww-PINES.jpg)
+
+Este, junto con el código correspondiente y la definición de los pines en la placa de desarrollo, proporciona un valor de interpretación numérica al registrar el tiempo que tarda una señal ultrasónica emitida en rebotar y ser captada por un receptor. A continuación se incluye fragmento de código necesario para la obtención de la distancia en centímetros.
+```
 #define TRIG_PIN 23 // ESP32 pin GIOP23 connected to Ultrasonic Sensor's TRIG pin
 #define ECHO_PIN 22 // ESP32 pin GIOP22 connected to Ultrasonic Sensor's ECHO pin
 
@@ -43,39 +46,114 @@ void loop() {
 }
 ```
 
-## ¿Cómo se configuró la base de datos?
-Empezar a trabajar con la herramienta como lo hemos hecho es muy sencillo. Partiendo de la [pantalla inicial](https://firebase.google.com/), somos recibidos con la opción de **comenzar**:
-![imagen](https://user-images.githubusercontent.com/92490116/201823649-5fb29659-e79b-4024-b7a1-cb69ca9c97ca.png)
-Continuando con este proceso, debemos **Crear un proyecto**, lo que nos pedirá asignar un nombre, que identificará al proyecto en general. Después de continuar, otorgando los permisos requeridos, el proyecto se crea bajo nuestra cuenta y se nos redirige automáticamente a la consola.
-![imagen](https://user-images.githubusercontent.com/92490116/201824447-1dc018bc-8185-44d9-89a9-3ff174365037.png)
-Desde aquí podemos implementar las funcionalidades de nuestro interés, que se encuentran en la barra lateral, dentro de la opción de **compilación**. 
-### Realtime database
-![imagen](https://user-images.githubusercontent.com/92490116/201825327-aabc990c-2728-4164-9a7e-fe89c9a5597f.png)
-Inauguramos la base de datos con el botón indicado, aceptando la ubicación en Estados Unidos y comenzando en modo de prueba. Una vez se ha dado de alta, necesitamos modificar las reglas para habilitar la lectura y escritura de la base de datos, cabe recalcar que hay que publicar los cambios.
-![imagen](https://user-images.githubusercontent.com/92490116/201825582-393fcaac-aaeb-4de4-936d-3ece2ee21322.png) 
-### Authentication
-Después de comenzar la autenticación, debemos de dar de alta dos usuarios, uno identificado por correo y contraseña y otro anónimo para poder hacer cambios a la base de datos desde un script en python (véase Fyrebase) o desde la placa ESP32, que sería el caso anónimo. Estas configuraciones se encuentran en el siguiente apartado:
-![imagen](https://user-images.githubusercontent.com/92490116/201826397-04221cec-18a1-4c5f-9414-cd1abd58d9d5.png)
-Ambas opciones son fáciles de agregar y solo requieren de un par de clics para aceptar las condiciones, el resultado final debe ser el siguiente:
-![imagen](https://user-images.githubusercontent.com/92490116/201826548-18334021-0112-4df2-91fb-f3fc16030e3d.png)
-Con esto se finaliza toda la preparación que se debe realizar para la base de datos. 
-## Acceso a la base de datos
-La información relativa al acceso de la base de datos se encuentra bajo el apartado general de la configuración del proyecto, en nuestro caso corresponde a la siguiente información:
- 
-  apiKey: "AIzaSyC6y5rPcMl6RU7kMSaSRhd4m6ccrF0siNs",
+## Sensor de flama
+![image](https://uelectronics.com/wp-content/uploads/2017/06/AR0044-KY-026-V1.jpg)
 
-  authDomain: "pipin-ca62a.firebaseapp.com",
+El módulo KY-026 nos permite identificar la presencia de una flama en cercanía del fotodiodo contenido en este. Es mediante la validación de una fuente dentro del rango espectral de la llama que el microcontrolador del módulo envía una señal digital a la placa ESP-32, misma que se lee y funciona como condicionante para el despliegue del estado de manera textual. Este sistema proporciona una señal digital HIGH en todo momento que no sea detectada una llama en su cercanía, y una señal LOW cuando es detectada.
 
-  projectId: "pipin-ca62a",
+A continuación se incluye fragmento de código necesario para la obtención de presencia de llama.
+```
+#define isFlamePin 17  // Pin input para el puerto DO 
+int isFlame = HIGH;  // HIGH MEANS NO FLAME
 
-  storageBucket: "pipin-ca62a.appspot.com",
+void setup() {
+  pinMode(isFlamePin, INPUT); //flame sensor should be input as it is giving data
+  Serial.begin(9600); //begin Serial communication
+  
+}
 
-  messagingSenderId: "272936523214",
+void loop() {
+  isFlame = digitalRead(isFlamePin);//Readd the data given by the flame sensor
+  if (isFlame== LOW)  //if it is low
+  {
+    Serial.println("FLAME, FLAME, FLAME"); //Print Flame Flame
+    digitalWrite(LED_BUILTIN, HIGH);  //LED on
+  }
+  else                           //if not
+  {                               
+    Serial.println("no flame"); //print no  flame
+    digitalWrite(LED_BUILTIN, LOW);    //off the LED
+  }
+  delay(1000);
+}
+```
 
-  appId: "1:272936523214:web:87a26d7bdd965f2bd3479f",
+## Sensor de temperatura y humedad
+![imagen](https://steve.zazeski.com/wp-content/uploads/2013/11/dht11.jpg)
 
-  measurementId: "G-9YW4HNKKNK",
+La lectura de la temperatura y humedad del ambiente se realizar mediante el uso del componente DHT11, mismo cuya implementación solo es posible mediante la inclusión de las librerías dedicadas: DHT.h, DHT_U.h y Adafruit_Sensor.h . Utilizaremos las funciones readHumidity() y readTemperature() para obtener mediciones en forma de variable tipo float. Es importante mencionar que debe de haber una pausa en la ejecución de la función loop(), esto es para dejar que el sensor se tome el momento necesario y realice la medición. A continuación se adjunta el código necesario para la implementación.
+```
+#include <Adafruit_Sensor.h>
+#include <DHT.h>
+#include <DHT_U.h>
 
-  link: "https://pipin-ca62a-default-rtdb.firebaseio.com/"
-## Estructura de la base de datos:
-![imagen](https://user-images.githubusercontent.com/92490116/202607069-efab1783-e622-403e-ade2-b1fb1297b06f.png)
+#include "DHT.h"
+
+#define DHTPIN 22     // Pin digital conectado al sensor
+
+// Se define el tipo de sensor a utilizar
+#define DHTTYPE DHT11
+
+DHT dht(DHTPIN, DHTTYPE);
+//Variables del sensor temp/humedad
+float h;
+float t;
+float f;
+
+void setup() {
+  Serial.begin(9600);
+  Serial.println(F("DHTxx test!"));
+  dht.begin();
+} 
+
+void loop(){
+  // Se debe de esperar algunos segundos entre mediciones
+  delay(2000);
+  h = dht.readHumidity();
+  // Se leee la temperatura en grados Celsius
+  t = dht.readTemperature();
+  // Se leee la temperatura en grados Fahrenheit (isFahrenheit = true)
+  f = dht.readTemperature(true);
+
+  Serial.print(F("Humidity: "));
+  Serial.print(h);
+  Serial.print(F("%  Temperature: "));
+  Serial.print(t);
+  Serial.print(F("°C , "));
+  Serial.print(f);
+  Serial.print(F("°F\n"));
+}
+```
+
+## Sensor de movimiento
+![imagen](https://images.theengineeringprojects.com/image/main/2019/01/Introduction-to-HC-SR501.jpg)
+
+Estaremos implementando el componente HC-SR501 para evaluar la existencia de movimiento en los distintos tiempos de medición. Este componente no implica la necesidad de incluir librerías al programa y solamente cuenta con un pin digital de salida. La forma en la que validaremos la existencia de movimiento será mediante la comparación de variables en distintos momentos consecutivos. La variable declarada pinStateCurrent fungirá como punto de comparación con respecto de la variable pinStatePrevious, la cual representa si existió o no movimiento al momento de la medición anterior. De esta manera, al iterar la comparación de ambas variables podremos determinar tanto si empezó ha haber movimiento, o si el movimiento existente cesó. 
+
+```
+const int PIN_TO_SENSOR = 19; // GIOP19 pin connected to OUTPUT pin of sensor
+int pinStateCurrent   = LOW;  // current state of pin
+int pinStatePrevious  = LOW;  // previous state of pin
+
+void setup() {
+  Serial.begin(9600);            // initialize serial
+  pinMode(PIN_TO_SENSOR, INPUT); // set ESP32 pin to input mode to read value from OUTPUT pin of sensor
+}
+
+void loop() {
+  pinStatePrevious = pinStateCurrent; // store old state
+  pinStateCurrent = digitalRead(PIN_TO_SENSOR);   // read new state
+
+  if (pinStatePrevious == LOW && pinStateCurrent == HIGH) {
+    // pin state change: LOW -> HIGH
+    Serial.println("Motion detected!");
+    // TODO: turn on alarm, light or activate a device ... here
+  }
+  else
+  if (pinStatePrevious == HIGH && pinStateCurrent == LOW) {
+    // pin state change: HIGH -> LOW
+    Serial.println("Motion stopped!");
+    // TODO: turn off alarm, light or deactivate a device ... here
+  }
+}
+```
