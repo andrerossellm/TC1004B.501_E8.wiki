@@ -293,7 +293,6 @@ void loop() {
   }
 }
 ```
-
 Considero que es de suma importancia hacer un análisis de lo que es una sección de código que actualiza el valor de una variable en la base de datos. Abajo se podrá ver un desglose más a detalle de lo sucede al momento.
 ```
 // Se validan diversas cuestiones para determinar que la conexion wifi y el logging in a la base de datos haya sido exitoso
