@@ -214,7 +214,8 @@ void loop() {
   sensorDistancia();
   sensorMovimiento();
 
-  // Se validan diversas cuestiones para determinar que la conexion wifi y el logging in a la base de datos haya sido exitoso
+  // Se validan diversas cuestiones para determinar que la conexion wifi y el logging in a la base de datos haya sido
+  // exitoso
   if (Firebase.ready() && signupOK && (millis() - sendDataPrevMillis > 15000 || sendDataPrevMillis == 0)) {
     sendDataPrevMillis = millis();
     // Para todas las escrituras de variables, se valida que la escritura haya sido exitosa
@@ -296,7 +297,8 @@ void loop() {
 ```
 Considero que es de suma importancia hacer un análisis de lo que es una sección de código que actualiza el valor de una variable en la base de datos. Abajo se podrá ver un desglose más a detalle de lo sucede al momento.
 ```
-// Se validan diversas cuestiones para determinar que la conexion wifi y el logging in a la base de datos haya sido exitoso
+// Se validan diversas cuestiones para determinar que la conexion wifi y el logging in a la base de datos haya sido
+// exitoso
   if (Firebase.ready() && signupOK && (millis() - sendDataPrevMillis > 15000 || sendDataPrevMillis == 0)) {
     sendDataPrevMillis = millis();
     // Para todas las escrituras de variables, se valida que la escritura haya sido exitosa
