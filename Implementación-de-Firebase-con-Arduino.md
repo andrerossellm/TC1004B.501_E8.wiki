@@ -22,7 +22,7 @@ En las siguientes líneas se definen los pines a utilizar de la placa de desarro
 #define DHTPIN 4
 ```
 
-Para la implementación del display de 7 segmentos en el que desplegaremos la variable _número_ de la base de datos, es necesario declarar los pines de la placa de desarrollo correspondientes a los segmentos que se iluminarán. En las siguientes líneas se declara el arreglo de números que sobre el que se iterará para definir los pines en modo OUTPUT en la función setup() y los arreglos correspondientes a los valores de pin para formar el número capturado desde la base de datos.
+Para la implementación del display de 7 segmentos en el que desplegaremos la variable _número_ de la base de datos, es necesario declarar los pines de la placa de desarrollo correspondientes a los segmentos que se iluminarán. En las siguientes líneas se declara el arreglo de números sobre el que se iterará para definir los pines en modo OUTPUT en la función setup() y los arreglos correspondientes a los valores de pin para formar el número capturado desde la base de datos.
 
 ```
 //Se declaran los pines a usar para el display
