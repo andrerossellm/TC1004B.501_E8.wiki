@@ -45,6 +45,8 @@ int eight[] = {1, 1, 1, 1, 1, 1, 1}; // ocho
 int nine[] = {1, 1, 0, 1, 1, 1, 1};   // nueve
 int no_number[] = {1, 0, 0, 0, 0, 0, 0};   // numero mayor a nueve
 ```
+![Display_DC05](https://user-images.githubusercontent.com/94081159/203936939-a6c5e69a-f5f5-44c1-8104-f23f5f086a2a.jpg)
+
 
 Se declaran las variables designadas para almacenar las lecturas de los sensores:
 ```
@@ -146,11 +148,148 @@ void setup() {
 }
 ```
 
-
-
-El sensor de humedad y temperatura 
+Para la obtención de mediciones definimos varias funciones a ser llamadas en la función main() del archivo .ino . Primeramente, las mediciones referentes a la temperatura y humedad se llevan a cabo en la función sensorTempHum(). 
 ```
 // Se define el tipo de sensor a utilizar
 #define DHTTYPE DHT11  
 DHT dht(DHT_PIN, DHTTYPE);
+
+void sensorTempHum(){
+  // Se lee humedad
+  h = dht.readHumidity();
+  // Se lee temperatura en grados Celsius, magnitud predeterminada
+  t = dht.readTemperature();
+  // Se lee temperatura en grados Fahrenheit, parametro true
+  f = dht.readTemperature(true);
+}
+```
+
+De esta misma manera es que decidimos modularizar el código y desarrollamos las siguientes funciones:
+```
+void sensorFlama(){
+  isFlame = digitalRead(FLAMA_PIN);   // Se le asigna a isFlame el valor recibido por el sensor de flama
+  if(isFlame==HIGH){
+    flama=true;
+  }
+  else{
+    flama=false;
+  }
+}
+
+void sensorDistancia(){
+  digitalWrite(TRIG_PIN, HIGH);
+  // Genera un delay de 10 microsegundos para la medicion de la distancia
+  delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+
+  // Mide la duracion del pulso generado por el ECHO_PIN
+  duration_us = pulseIn(ECHO_PIN, HIGH);
+
+  // Se calcula la distancia mediante una conversion
+  distance_cm = 0.017 * duration_us;
+}
+
+void sensorMovimiento(){
+  pinStatePrevious = pinStateCurrent;         // Se actualiza el estado anterior de la variable movimiento
+  pinStateCurrent = digitalRead(S_MOV_PIN);   // Se actualiza el estado presente de la variable movimiento
+  // En el caso de que la medicion anterior sea LOW y la actual HIGH, hay llama
+  if (pinStatePrevious == LOW && pinStateCurrent == HIGH) {
+    movimiento=true;
+  }
+  else if (pinStatePrevious == HIGH && pinStateCurrent == LOW) {
+    movimiento=false;
+  }
+  // En el caso de que la medicion anterior sea HIGH y la actual LOW, no hay llama
+}
+```
+
+Por último, se presenta la funcion main(). En esta función las primeras instrucciones son tomar las mediciones correspondientes y posterior a ello empieza a enviarlas a la base de datos:
+```
+void loop() {
+  delay(2000);
+  // Se llaman a la funciones dedicadas a las mediciones
+  sensorTempHum();
+  sensorFlama();
+  sensorDistancia();
+  sensorMovimiento();
+
+  // Se validan diversas cuestiones para determinar que la conexion wifi y el logging in a la base de datos haya sido exitoso
+  if (Firebase.ready() && signupOK && (millis() - sendDataPrevMillis > 15000 || sendDataPrevMillis == 0)) {
+    sendDataPrevMillis = millis();
+    // Para todas las escrituras de variables, se valida que la escritura haya sido exitosa
+    // En caso de que no se pueda escribir la lectura, se imprime la razon del error
+    // Se manda la variable t a la database en path readings/temperaturaC
+    if (Firebase.RTDB.setFloat(&fbdo, "readings/temperaturaC", t)){
+      Serial.println("PASSED");
+      Serial.println("PATH: " + fbdo.dataPath());
+      Serial.println("TYPE: " + fbdo.dataType());
+    }
+    else {
+      Serial.println("FAILED");
+      Serial.println("REASON: " + fbdo.errorReason());
+    }
+    
+    // Se manda la variable f a la database en path readings/temperaturaF
+    if (Firebase.RTDB.setFloat(&fbdo, "readings/temperaturaF", f)){
+      Serial.println("PASSED");
+      Serial.println("PATH: " + fbdo.dataPath());
+      Serial.println("TYPE: " + fbdo.dataType());
+    }
+    else {
+      Serial.println("FAILED");
+      Serial.println("REASON: " + fbdo.errorReason());
+    }
+    
+    // Se manda la variable f a la database en path readings/humedad
+    if (Firebase.RTDB.setFloat(&fbdo, "readings/humedad", h)){
+      Serial.println("PASSED");
+      Serial.println("PATH: " + fbdo.dataPath());
+      Serial.println("TYPE: " + fbdo.dataType());
+    }
+    else {
+      Serial.println("FAILED");
+      Serial.println("REASON: " + fbdo.errorReason());
+    }
+
+    //Se manda la variable flama a la database en path readings/isFlame
+    if (Firebase.RTDB.setBool(&fbdo, "readings/isFlame", flama)){
+      Serial.println("PASSED");
+      Serial.println("PATH: " + fbdo.dataPath());
+      Serial.println("TYPE: " + fbdo.dataType());
+    }
+    else {
+      Serial.println("FAILED");
+      Serial.println("REASON: " + fbdo.errorReason());
+    }
+
+    //Se manda la variable movimiento a la database en path readings/movement
+    if (Firebase.RTDB.setBool(&fbdo, "readings/movement", movimiento)){
+      Serial.println("PASSED");
+      Serial.println("PATH: " + fbdo.dataPath());
+      Serial.println("TYPE: " + fbdo.dataType());
+    }
+    else {
+      Serial.println("FAILED");
+      Serial.println("REASON: " + fbdo.errorReason());
+    }
+
+    // Se manda la variable distance_cm a la database en path readings/distance
+    if (Firebase.RTDB.setFloat(&fbdo, "readings/distance", distance_cm)){
+      Serial.println("PASSED");
+      Serial.println("PATH: " + fbdo.dataPath());
+      Serial.println("TYPE: " + fbdo.dataType());
+    }
+    else {
+      Serial.println("FAILED");
+      Serial.println("REASON: " + fbdo.errorReason());
+    }
+    
+    // Se valida el que haya una variable en la direccion especificada
+    if (Firebase.RTDB.getString(&fbdo, "/readings/numero")){
+      // Se lee la variable en /readings/numero
+      numero = stoi(fbdo.intData());
+    }
+    segment_display(numero);
+  }
+}
 ```
