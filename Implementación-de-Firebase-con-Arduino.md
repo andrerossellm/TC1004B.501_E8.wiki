@@ -11,7 +11,7 @@ Las librerías a utilizar se declaran en el header del documento .ino de la sigu
 #include "DHT.h"
 ```
 
-Dado que el ESP-32 necesita conectarse a una red WiFi para actualizar las variables físicas en la base de datos estaremos empleando la librería **WiFi.h** y **Firebase_ESP_Client.h** . Así mismo, los addons **TokenHelper.h** y **RTDBHelper.h** se incluyen para facilitar el proceso de establecer conexión con la base de datos. Para hacer uso del sensor DHT11 debemos incluir la librería **DHT.h**.
+Ya que el ESP-32 necesita conectarse a una red WiFi para actualizar las variables físicas en la base de datos estaremos empleando la librería **WiFi.h** y **Firebase_ESP_Client.h** . Así mismo, los addons **TokenHelper.h** y **RTDBHelper.h** se incluyen para facilitar el proceso de establecer conexión con la base de datos. Para hacer uso del sensor DHT11 debemos incluir la librería **DHT.h**.
 
 En las siguientes líneas se definen los pines a utilizar de la placa de desarrollo junto con un identificador:
 ```
