@@ -62,7 +62,8 @@ float duration_us, distance_cm; //Sensor distancia
 float h;                        //Sensor DHT
 float t;                        //Sensor DHT
 float f;                        //Sensor DHT
-int numero;                     //Numero de Firebase /readings/numero
+String numero;                  //String de Firebase /readings/numero
+int numero                      // valor de numero.toInt()
 ```
 
 Para poder establecer conexión con la red declarada y poder publicar las mediciones obtenidas a la base de datos se requiere de las siguientes credenciales:
