@@ -1,4 +1,7 @@
+# Contenido:
 Para leer y escribir datos en Firebase, se desarrollaron diversos códigos que implementan la interacción con la base de datos en distintas plataformas:
+* [Implementación de Python](#implementación-de-python)
+* [Implementación de Arduino](#implementación-de-arduino)
 ## Implementación de Python
 [Este programa](https://github.com/andrerossellm/TC1004B.501_E8/blob/main/python/view_readings.py) puede acceder a la base de datos, imprimir en consola toda la información que contiene e indicar si detecta que el valor del campo _numero_ es inválido, es decir, si es mayor de nueve; si este es el caso, realiza una señalización en el campo de _usuario_, cuyo valor reemplaza por "elemento mayor a 9".  
 El código desarrollado en Python hace uso de la librería [Pyrebase](https://github.com/thisbejim/Pyrebase), la cual provee una interfaz de integración simple para interactuar con las características de nuestro proyecto. Utilizamos el método de database() para obtener la base de datos en tiempo real y una vez que tenemos un objeto nativo de Python, podemos loopear a través de los elementos, aplicando los métodos key() y val() para obtener las etiquetas y los valores almacenados en la base de datos. Se incluyen una serie de validaciones para realizar impresiones con unidades y formato acorde al dato representado. El código fuente está disponible en los archivos de la repo.
