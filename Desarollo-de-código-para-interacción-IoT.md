@@ -73,7 +73,7 @@ if(flag==True):
     print("Campo de usuario se actualizará a 'elemento mayor a 9'") #en proxima impresión el cambio se reflejará, en esta no porque toda la información se descargó antes de la modificación
 ```
 
-##Implementación de código en Arduino
+## Implementación de código en Arduino
 Dadas las instrucciones correspondientes a la implementación de la base de datos con la placa de desarrollo ESP32, se deberá: Escribir en una base de datos de Firebase la lectura de cinco variables físicas diferentes, usando el ESP32. Además, que muestre en un display de siete segmentos el valor del elemento numero. Sí el elemento en numero es mayor a nueve, el display de siete segmentos debe marcar “-”.
 
 Las librerías a utilizar se declaran en el header del documento .ino de la siguiente manera:
