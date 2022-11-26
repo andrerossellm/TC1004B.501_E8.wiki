@@ -142,7 +142,7 @@ float h;                        // Sensor DHT
 float t;                        // Sensor DHT
 float f;                        // Sensor DHT
 String numero;                  // String de Firebase /readings/numero
-int numero                      // valor de numero.toInt()
+int num;                        // valor de numero.toInt()
 ```
 
 Para poder establecer conexión con la red declarada y poder publicar las mediciones obtenidas a la base de datos se requiere de las siguientes credenciales:
@@ -296,11 +296,12 @@ void sensorMovimiento(){
 }
 ```
 
-Por último, se presenta la funcion loop(). En esta función las primeras instrucciones son tomar las mediciones correspondientes y posterior a ello empieza a enviarlas a la base de datos:
+Por último, se presenta la funcion loop(). En esta función las primeras instrucciones son tomar las mediciones correspondientes y posterior a ello empieza a actualizarlas en la base de datos:
 Todo lo descrito a continuación pertenece a la función loop().
 
 * Se llaman a la funciones dedicadas a las mediciones.
 ```
+void loop{                  // Aquí empieza loop()
   delay(2000);
   sensorTempHum();
   sensorFlama();
@@ -316,7 +317,8 @@ Todo lo descrito a continuación pertenece a la función loop().
     // En caso de que no se pueda escribir la lectura, se imprime la razon del error
     // Se manda la variable t a la database en path readings/temperaturaC
 ```
-* Se validan la escritura de las mediciones en la base de datos. Para capturar la temperatura:
+
+* Se validan la escritura de las mediciones en la base de datos. Para capturar la temperatura en grados Celsius:
 ```
     if (Firebase.RTDB.setFloat(&fbdo, "readings/temperaturaC", t)){
       Serial.println("PASSED");
@@ -338,7 +340,7 @@ Todo lo descrito a continuación pertenece a la función loop().
     }
 ```
 
-* Se valida la captura de la variable f a la database en path readings/humedad:
+* Se valida la captura de la variable h a la database en path readings/humedad:
 ```
     if (Firebase.RTDB.setFloat(&fbdo, "readings/humedad", h)){
       Serial.println("PASSED");
@@ -385,16 +387,16 @@ Todo lo descrito a continuación pertenece a la función loop().
     }
 ```
 
-* Se valida la lectura de la variable numero donde la database en path readings/humedad:
+* Se valida la lectura de la variable numero de la database en path readings/numero y se llama a la función segment_display con el número leído como parámetro.
 ```    
-    // Se valida el que haya una variable en la direccion especificada
     if (Firebase.RTDB.getString(&fbdo, "/readings/numero")){
       // Se lee la variable en /readings/numero
-      numero = stoi(fbdo.intData());
+      numero = fbdo.intData();
+      num = numero.toInt();
     }
-    segment_display(numero);
+    segment_display(num);
   }
-}
+}                           // Aquí termina loop()
 ```
 Considero que es de suma importancia hacer un análisis de lo que es una sección de código que actualiza el valor de una variable en la base de datos. Abajo se podrá ver un desglose más a detalle de lo sucede al momento.
 ```
