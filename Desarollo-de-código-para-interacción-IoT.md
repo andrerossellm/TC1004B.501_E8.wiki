@@ -251,6 +251,7 @@ void sensorTempHum(){
 ```
 
 De esta misma manera es que decidimos modularizar el código y desarrollamos las siguientes funciones:
+* Función para validar la presencia de llama en cercanía del sensor dedicado:
 ```
 void sensorFlama(){
   isFlame = digitalRead(FLAMA_PIN);   // Se le asigna a isFlame el valor recibido por el sensor de flama
@@ -261,7 +262,10 @@ void sensorFlama(){
     flama=false;
   }
 }
+```
 
+* Función para medir distancia con el sensor ultrasónico:
+```
 void sensorDistancia(){
   digitalWrite(TRIG_PIN, HIGH);
   // Genera un delay de 10 microsegundos para la medicion de la distancia
@@ -274,7 +278,10 @@ void sensorDistancia(){
   // Se calcula la distancia mediante una conversion
   distance_cm = 0.017 * duration_us;
 }
+```
 
+* Función para validar la existencia de objetos en movimiento en cercanía del sensor dedicado:
+```
 void sensorMovimiento(){
   pinStatePrevious = pinStateCurrent;         // Se actualiza el estado anterior de la variable movimiento
   pinStateCurrent = digitalRead(S_MOV_PIN);   // Se actualiza el estado presente de la variable movimiento
@@ -289,23 +296,28 @@ void sensorMovimiento(){
 }
 ```
 
-Por último, se presenta la funcion main(). En esta función las primeras instrucciones son tomar las mediciones correspondientes y posterior a ello empieza a enviarlas a la base de datos:
+Por último, se presenta la funcion loop(). En esta función las primeras instrucciones son tomar las mediciones correspondientes y posterior a ello empieza a enviarlas a la base de datos:
+Todo lo descrito a continuación pertenece a la función loop().
+
+* Se llaman a la funciones dedicadas a las mediciones.
 ```
-void loop() {
   delay(2000);
-  // Se llaman a la funciones dedicadas a las mediciones
   sensorTempHum();
   sensorFlama();
   sensorDistancia();
   sensorMovimiento();
+```
 
-  // Se validan diversas cuestiones para determinar que la conexion wifi y el logging in a la base de datos haya
-  // sido exitoso
+* Se valida el establecimiento de la conexion WiFi y el logging-in a la base de datos haya sido exitoso.
+```
   if (Firebase.ready() && signupOK && (millis() - sendDataPrevMillis > 15000 || sendDataPrevMillis == 0)) {
     sendDataPrevMillis = millis();
     // Para todas las escrituras de variables, se valida que la escritura haya sido exitosa
     // En caso de que no se pueda escribir la lectura, se imprime la razon del error
     // Se manda la variable t a la database en path readings/temperaturaC
+```
+* Se validan la escritura de las mediciones en la base de datos. Para capturar la temperatura:
+```
     if (Firebase.RTDB.setFloat(&fbdo, "readings/temperaturaC", t)){
       Serial.println("PASSED");
     }
@@ -313,8 +325,10 @@ void loop() {
       Serial.println("FAILED");
       Serial.println("REASON: " + fbdo.errorReason());
     }
-    
-    // Se manda la variable f a la database en path readings/temperaturaF
+```
+
+* Se valida la captura de la variable f a la database en path readings/temperaturaF:
+```
     if (Firebase.RTDB.setFloat(&fbdo, "readings/temperaturaF", f)){
       Serial.println("PASSED");
     }
@@ -322,8 +336,10 @@ void loop() {
       Serial.println("FAILED");
       Serial.println("REASON: " + fbdo.errorReason());
     }
-    
-    // Se manda la variable f a la database en path readings/humedad
+```
+
+* Se valida la captura de la variable f a la database en path readings/humedad:
+```
     if (Firebase.RTDB.setFloat(&fbdo, "readings/humedad", h)){
       Serial.println("PASSED");
     }
@@ -331,7 +347,10 @@ void loop() {
       Serial.println("FAILED");
       Serial.println("REASON: " + fbdo.errorReason());
     }
+```
 
+* Se valida la captura de la variable flama a la database en path readings/isFlame:
+```
     //Se manda la variable flama a la database en path readings/isFlame
     if (Firebase.RTDB.setBool(&fbdo, "readings/isFlame", flama)){
       Serial.println("PASSED");
@@ -340,7 +359,10 @@ void loop() {
       Serial.println("FAILED");
       Serial.println("REASON: " + fbdo.errorReason());
     }
+```
 
+* Se valida la captura de la variable movimiento a la database en path readings/movement:
+```
     //Se manda la variable movimiento a la database en path readings/movement
     if (Firebase.RTDB.setBool(&fbdo, "readings/movement", movimiento)){
       Serial.println("PASSED");
@@ -349,7 +371,10 @@ void loop() {
       Serial.println("FAILED");
       Serial.println("REASON: " + fbdo.errorReason());
     }
+```
 
+* Se valida la captura de la variable distance_cm a la database en path readings/distance:
+```
     // Se manda la variable distance_cm a la database en path readings/distance
     if (Firebase.RTDB.setFloat(&fbdo, "readings/distance", distance_cm)){
       Serial.println("PASSED");
@@ -358,7 +383,10 @@ void loop() {
       Serial.println("FAILED");
       Serial.println("REASON: " + fbdo.errorReason());
     }
-    
+```
+
+* Se valida la lectura de la variable numero donde la database en path readings/humedad:
+```    
     // Se valida el que haya una variable en la direccion especificada
     if (Firebase.RTDB.getString(&fbdo, "/readings/numero")){
       // Se lee la variable en /readings/numero
