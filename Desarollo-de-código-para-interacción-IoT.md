@@ -92,13 +92,13 @@ Las librerías a utilizar se declaran en el header del documento .ino de la sigu
 
 Ya que el ESP-32 necesita conectarse a una red WiFi para actualizar las variables físicas en la base de datos estaremos empleando la librería **WiFi.h** y **Firebase_ESP_Client.h** . Así mismo, los addons **TokenHelper.h** y **RTDBHelper.h** se incluyen para facilitar el proceso de establecer conexión con la base de datos. Para hacer uso del sensor DHT11 debemos incluir la librería **DHT.h**.
 
-En las siguientes líneas se definen los pines a utilizar de la placa de desarrollo junto con un identificador:
+En las siguientes líneas se muestran las conexiones establecidas entre los sensores y la placa de desarrollo junto con un identificador:
 ```
-#define TRIG_PIN 23
-#define ECHO_PIN 22
-#define FLAMA_PIN 17
-#define S_MOV_PIN 19
-#define DHTPIN 4
+#define TRIG_PIN 23     // Pin input para el sensor ultrasonico (TRIGGER)
+#define ECHO_PIN 22     // Pin input para el sensor ultrasonico (ECHO)
+#define FLAMA_PIN 17    // Pin input para el puerto DO . Sensor flama
+#define S_MOV_PIN 19    // Pin input para el sensor de movimiento
+#define DHT_PIN 4       // Pin input para el sensor DHT11
 ```
 
 ![61mNlk2O0-L _AC_SX679_](https://user-images.githubusercontent.com/94081159/203936819-7d6b1994-f536-4fc8-8fdf-ac5a45f1b5bc.jpg)
@@ -135,30 +135,36 @@ int pinStatePrevious  = LOW;  // Estado anterior de la lectura del pin
 
 //Variables
 int isFlame = HIGH;             // Sensor flama. HIGH significa NO FLAME
-bool flama;
-bool movimiento;
-float duration_us, distance_cm; //Sensor distancia
-float h;                        //Sensor DHT
-float t;                        //Sensor DHT
-float f;                        //Sensor DHT
-String numero;                  //String de Firebase /readings/numero
+bool flama;                     // Variable booleana para validar la presencia de flama
+bool movimiento;                // Variable booleana para validar la presencia de movimiento
+float duration_us, distance_cm; // Sensor distancia
+float h;                        // Sensor DHT
+float t;                        // Sensor DHT
+float f;                        // Sensor DHT
+String numero;                  // String de Firebase /readings/numero
 int numero                      // valor de numero.toInt()
 ```
 
 Para poder establecer conexión con la red declarada y poder publicar las mediciones obtenidas a la base de datos se requiere de las siguientes credenciales:
+* Credenciales para conectarse a la red bajo protocolo WPA2-Personal
 ```
-// Credenciales para conectarse a la red bajo protocolo WPA2-Personal
 const char* ssid = "LAPTOP-Luis";
 const char* password = "lf0602hf";
+```
 
-// Credenciales para el escritura de datos en Firebase
+* Credenciales para el escritura de datos en Firebase
+```
 #define USER_EMAIL "a01735939@tec.mx"
 #define USER_PASSWORD "a01735939"
+```
 
-// API Key de la DB en Firebase
+* API Key de la DB en Firebase
+```
 #define API_KEY "AIzaSyC6y5rPcMl6RU7kMSaSRhd4m6ccrF0siNs"//AIzaSyAjjTHMIV0y394tayvijhU-aVVcKdkIZxU
+```
 
-// Definimos el URL de la base de datos
+* Definimos el URL de la base de datos
+```
 #define DATABASE_URL "https://pipin-ca62a-default-rtdb.firebaseio.com/"
 
 //Define Firebase Data object
@@ -302,8 +308,6 @@ void loop() {
     // Se manda la variable t a la database en path readings/temperaturaC
     if (Firebase.RTDB.setFloat(&fbdo, "readings/temperaturaC", t)){
       Serial.println("PASSED");
-      Serial.println("PATH: " + fbdo.dataPath());
-      Serial.println("TYPE: " + fbdo.dataType());
     }
     else {
       Serial.println("FAILED");
@@ -313,8 +317,6 @@ void loop() {
     // Se manda la variable f a la database en path readings/temperaturaF
     if (Firebase.RTDB.setFloat(&fbdo, "readings/temperaturaF", f)){
       Serial.println("PASSED");
-      Serial.println("PATH: " + fbdo.dataPath());
-      Serial.println("TYPE: " + fbdo.dataType());
     }
     else {
       Serial.println("FAILED");
@@ -324,8 +326,6 @@ void loop() {
     // Se manda la variable f a la database en path readings/humedad
     if (Firebase.RTDB.setFloat(&fbdo, "readings/humedad", h)){
       Serial.println("PASSED");
-      Serial.println("PATH: " + fbdo.dataPath());
-      Serial.println("TYPE: " + fbdo.dataType());
     }
     else {
       Serial.println("FAILED");
@@ -335,8 +335,6 @@ void loop() {
     //Se manda la variable flama a la database en path readings/isFlame
     if (Firebase.RTDB.setBool(&fbdo, "readings/isFlame", flama)){
       Serial.println("PASSED");
-      Serial.println("PATH: " + fbdo.dataPath());
-      Serial.println("TYPE: " + fbdo.dataType());
     }
     else {
       Serial.println("FAILED");
@@ -346,8 +344,6 @@ void loop() {
     //Se manda la variable movimiento a la database en path readings/movement
     if (Firebase.RTDB.setBool(&fbdo, "readings/movement", movimiento)){
       Serial.println("PASSED");
-      Serial.println("PATH: " + fbdo.dataPath());
-      Serial.println("TYPE: " + fbdo.dataType());
     }
     else {
       Serial.println("FAILED");
@@ -357,8 +353,6 @@ void loop() {
     // Se manda la variable distance_cm a la database en path readings/distance
     if (Firebase.RTDB.setFloat(&fbdo, "readings/distance", distance_cm)){
       Serial.println("PASSED");
-      Serial.println("PATH: " + fbdo.dataPath());
-      Serial.println("TYPE: " + fbdo.dataType());
     }
     else {
       Serial.println("FAILED");
