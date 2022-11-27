@@ -410,3 +410,4 @@ void loop{                  // Aquí empieza loop()
 ```
 
 ## Implementación de App Inventor
+La aplicación desarrollada 
