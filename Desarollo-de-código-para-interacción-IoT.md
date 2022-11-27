@@ -294,14 +294,14 @@ void sensorDistancia(){
 void sensorMovimiento(){
   pinStatePrevious = pinStateCurrent;         // Se actualiza el estado anterior de la variable movimiento
   pinStateCurrent = digitalRead(S_MOV_PIN);   // Se actualiza el estado presente de la variable movimiento
-  // En el caso de que la medicion anterior sea LOW y la actual HIGH, hay llama
+  // En el caso de que la medicion anterior sea LOW y la actual HIGH, hay movimiento
   if (pinStatePrevious == LOW && pinStateCurrent == HIGH) {
     movimiento=true;
   }
   else if (pinStatePrevious == HIGH && pinStateCurrent == LOW) {
     movimiento=false;
   }
-  // En el caso de que la medicion anterior sea HIGH y la actual LOW, no hay llama
+  // En el caso de que la medicion anterior sea HIGH y la actual LOW, no hay movimiento
 }
 ```
 
