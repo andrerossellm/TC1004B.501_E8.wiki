@@ -166,8 +166,10 @@ const char* password = "lf0602hf";
 * Definimos el URL de la base de datos
 ```
 #define DATABASE_URL "https://pipin-ca62a-default-rtdb.firebaseio.com/"
+```
 
-//Define Firebase Data object
+* Definimos Firebase Data object
+```
 FirebaseData fbdo;
 
 FirebaseAuth auth;
@@ -194,7 +196,10 @@ void setup() {
 
   // Se inicializan los pines del display como salida 
   for (int i = 0; i<7; i++) pinMode(LEDs[i], OUTPUT);
+```
 
+* Se desplegará información sobre la red WiFi a la que se conectará, así como la dirección MAC. Mientras no se haya establecido la conexión se mostrará una serie de "." en el Output del monitor serial.
+```
   Serial.println();
   Serial.print("Connecting to ");
   // Se imprime el ssid de la red declarada
@@ -210,6 +215,10 @@ void setup() {
       delay(500);
       Serial.print(".");
   }
+```
+
+* Una vez se haya establecido conexión con la red se configura la conexión con la base de datos a partir de las credenciales declaradas en el código.
+```
   Serial.println("");
   Serial.println("WiFi connected");
   Serial.println("IP address: ");
