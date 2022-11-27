@@ -243,7 +243,7 @@ void setup() {
 }
 ```
 
-Para la obtención de mediciones definimos varias funciones a ser llamadas en la función main() del archivo .ino . Primeramente, las mediciones referentes a la temperatura y humedad se llevan a cabo en la función sensorTempHum(). 
+Para la obtención de mediciones definimos varias funciones a ser llamadas en la función loop() del archivo .ino . Primeramente, las mediciones referentes a la temperatura y humedad se llevan a cabo en la función sensorTempHum(). 
 ```
 // Se define el tipo de sensor a utilizar
 #define DHTTYPE DHT11  
