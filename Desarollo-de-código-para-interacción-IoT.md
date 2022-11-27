@@ -410,4 +410,6 @@ void loop{                  // Aquí empieza loop()
 ```
 
 ## Implementación de App Inventor
-La aplicación desarrollada permite al usuario consultar las mediciones desde la base de datos. Para la creación de esta se utilizó el entorno de desarrollo de software [App Inventor](https://appinventor.mit.edu/)
+La aplicación desarrollada permite al usuario consultar las mediciones desde la base de datos y actualizar las variables _Numero_ y _Usuario_. Para la creación de esta se utilizó el entorno de desarrollo de software [App Inventor](https://appinventor.mit.edu/).
+![Screenshot_20221127-122659 (1)](https://user-images.githubusercontent.com/94081159/204153016-a96471e0-71ed-4db8-b07c-ab1f8f5ba74b.jpg)
+<img src="https://user-images.githubusercontent.com/94081159/204153016-a96471e0-71ed-4db8-b07c-ab1f8f5ba74b.jpg" width="48">
