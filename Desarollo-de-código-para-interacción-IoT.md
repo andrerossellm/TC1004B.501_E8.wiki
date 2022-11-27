@@ -101,9 +101,9 @@ En las siguientes líneas se muestran las conexiones establecidas entre los sens
 #define S_MOV_PIN 19    // Pin input para el sensor de movimiento
 #define DHT_PIN 4       // Pin input para el sensor DHT11
 ```
-<p align="center">
+<div align="center">
   <img src="https://user-images.githubusercontent.com/94081159/203936819-7d6b1994-f536-4fc8-8fdf-ac5a45f1b5bc.jpg" width="500">
-</p>
+</div>
 
 Para la implementación del display de 7 segmentos en el que desplegaremos la variable _número_ de la base de datos, es necesario declarar los pines de la placa de desarrollo correspondientes a los segmentos que se iluminarán. En las siguientes líneas se declara el arreglo de números sobre el que se iterará para definir los pines en modo OUTPUT en la función setup() y los arreglos correspondientes a los valores de pin para formar el número capturado desde la base de datos.
 
@@ -125,9 +125,9 @@ int eight[] = {1, 1, 1, 1, 1, 1, 1}; // ocho
 int nine[] = {1, 1, 0, 1, 1, 1, 1};   // nueve
 int no_number[] = {1, 0, 0, 0, 0, 0, 0};   // numero mayor a nueve
 ```
-<p align="center">
+<div align="center">
   <img src="https://user-images.githubusercontent.com/94081159/203936939-a6c5e69a-f5f5-44c1-8104-f23f5f086a2a.jpg">
-</p>
+</div>
 
 Se declaran las variables designadas para almacenar las lecturas de los sensores:
 ```
@@ -412,8 +412,9 @@ void loop{                  // Aquí empieza loop()
 
 ## Implementación de App Inventor
 La aplicación desarrollada permite al usuario consultar las mediciones desde la base de datos y actualizar las variables _Numero_ y _Usuario_. Para la creación de esta se utilizó el entorno de desarrollo de software [App Inventor](https://appinventor.mit.edu/).
-
-<img src="https://user-images.githubusercontent.com/94081159/204153016-a96471e0-71ed-4db8-b07c-ab1f8f5ba74b.jpg" width="500">
+<div align="center">
+  <img src="https://user-images.githubusercontent.com/94081159/204153016-a96471e0-71ed-4db8-b07c-ab1f8f5ba74b.jpg" width="500">
+</div>
 
 Esta cuenta con dos campos: Usuario y Numero, en los que el usuario ingresará datos de tipo String e Int, respectivamente. Al momento en el que el usuario presione el botón etiquetado como Enviar, la plataforma actualizará estas variables en la base de datos.
 
