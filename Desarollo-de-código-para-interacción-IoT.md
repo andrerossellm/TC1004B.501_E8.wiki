@@ -423,7 +423,6 @@ Esta cuenta con dos campos: _Usuario_ y _Numero_, en los que el usuario ingresar
 
 Adicionalmente, la aplicación despliega las magnitudes que recibe la base de datos. Para esto vinculamos elementos de tipo Etiqueta con las variables almacenadas en la base de datos. Los bloques necesarios para dicha función son los siguientes.
 <div align="center">
-  <img src="https://user-images.githubusercontent.com/94081159/204159361-4ccd85be-6e32-4b69-96e3-ec52a093192b.jpg" width="500">
-  <img src="https://user-images.githubusercontent.com/94081159/204159209-102c9535-45a0-46a8-919f-18f1534ef2b7.jpg" height="500">
-
+  <img src="https://user-images.githubusercontent.com/94081159/204159361-4ccd85be-6e32-4b69-96e3-ec52a093192b.jpg" width="198">
+  <img src="https://user-images.githubusercontent.com/94081159/204159209-102c9535-45a0-46a8-919f-18f1534ef2b7.jpg" width="500">
 </div>
