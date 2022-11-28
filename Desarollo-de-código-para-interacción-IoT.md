@@ -245,6 +245,36 @@ void setup() {
 }
 ```
 
+* La función segment_display(int) se encarga de configurar los pines designados al display de 7 segmentos de manera que se muestre el dato parámetro siempre y cuando se trate de un número entre 0 y 9. En cualquier otro caso el display desplegará el segmento de en medio: "-".
+```
+void segment_display(unsigned char valor){
+    switch(valor){
+        case 0:
+            for (int i = 0; i<7; i++) digitalWrite(LEDs[i], zero[i]); break;
+        case 1:
+            for (int i = 0; i<7; i++) digitalWrite(LEDs[i], one[i]); break;
+        case 2:
+            for (int i = 0; i<7; i++) digitalWrite(LEDs[i], two[i]); break;
+        case 3:
+            for (int i = 0; i<7; i++) digitalWrite(LEDs[i], three[i]); break;
+        case 4:
+            for (int i = 0; i<7; i++) digitalWrite(LEDs[i], four[i]); break;
+        case 5:
+            for (int i = 0; i<7; i++) digitalWrite(LEDs[i], five[i]); break;
+        case 6:
+            for (int i = 0; i<7; i++) digitalWrite(LEDs[i], six[i]); break;
+        case 7:
+            for (int i = 0; i<7; i++) digitalWrite(LEDs[i], seven[i]); break;
+        case 8:
+            for (int i = 0; i<7; i++) digitalWrite(LEDs[i], eight[i]); break;
+        case 9:
+            for (int i = 0; i<7; i++) digitalWrite(LEDs[i], nine[i]); break; 
+        default:
+            for (int i = 0; i<7; i++) digitalWrite(LEDs[i], no_number[i]); break;          
+    }
+}
+```
+
 Para la obtención de mediciones definimos varias funciones a ser llamadas en la función loop() del archivo .ino . Primeramente, las mediciones referentes a la temperatura y humedad se llevan a cabo en la función sensorTempHum(). 
 ```
 // Se define el tipo de sensor a utilizar
