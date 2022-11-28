@@ -81,7 +81,7 @@ if(flag==True):
 Dadas las instrucciones correspondientes a la implementación de la base de datos con la placa de desarrollo ESP32, se deberá: Escribir en una base de datos de Firebase la lectura de cinco variables físicas diferentes, usando el ESP32. Además, que muestre en un display de siete segmentos el valor del elemento numero. Sí el elemento en numero es mayor a nueve, el display de siete segmentos debe marcar “-”. El código final de la implementación puede consultarse en [esta liga](https://github.com/andrerossellm/TC1004B.501_E8/blob/main/arduino/WPA2Personal_WiFi_upload.ino).
 
 Las librerías a utilizar se declaran en el header del documento .ino de la siguiente manera:
-```
+```ino
 #include <esp_wpa2.h>
 #include <WiFi.h>
 #include <Firebase_ESP_Client.h>  
@@ -94,7 +94,7 @@ Las librerías a utilizar se declaran en el header del documento .ino de la sigu
 Ya que el ESP-32 necesita conectarse a una red WiFi para actualizar las variables físicas en la base de datos estaremos empleando la librería **WiFi.h** y **Firebase_ESP_Client.h** . Así mismo, los addons **TokenHelper.h** y **RTDBHelper.h** se incluyen para facilitar el proceso de establecer conexión con la base de datos. Para hacer uso del sensor DHT11 debemos incluir la librería **DHT.h**.
 
 En las siguientes líneas se muestran las conexiones establecidas entre los sensores y la placa de desarrollo junto con un identificador:
-```
+```ino
 #define TRIG_PIN 23     // Pin input para el sensor ultrasonico (TRIGGER)
 #define ECHO_PIN 22     // Pin input para el sensor ultrasonico (ECHO)
 #define FLAMA_PIN 17    // Pin input para el puerto DO . Sensor flama
@@ -107,7 +107,7 @@ En las siguientes líneas se muestran las conexiones establecidas entre los sens
 
 Para la implementación del display de 7 segmentos en el que desplegaremos la variable _número_ de la base de datos, es necesario declarar los pines de la placa de desarrollo correspondientes a los segmentos que se iluminarán. En las siguientes líneas se declara el arreglo de números sobre el que se iterará para definir los pines en modo OUTPUT en la función setup() y los arreglos correspondientes a los valores de pin para formar el número capturado desde la base de datos.
 
-```
+```ino
 //Se declaran los pines a usar para el display
 int LEDs[] = {25,16,5,18,21,3,1};
 //25 g, 16 f, 5 e, 18 d, 3 c, 21 b, 1 a
@@ -130,7 +130,7 @@ int no_number[] = {1, 0, 0, 0, 0, 0, 0};   // numero mayor a nueve
 </div>
 
 Se declaran las variables designadas para almacenar las lecturas de los sensores:
-```
+```ino
 //Variables sensor de movimiento
 int pinStateCurrent   = LOW;  // Estado actual de la lectura del pin
 int pinStatePrevious  = LOW;  // Estado anterior de la lectura del pin
@@ -149,29 +149,29 @@ int num;                        // valor de numero.toInt()
 
 Para poder establecer conexión con la red declarada y poder publicar las mediciones obtenidas a la base de datos se requiere de las siguientes credenciales:
 * Credenciales para conectarse a la red bajo protocolo WPA2-Personal
-```
+```ino
 const char* ssid = "LAPTOP-Luis";
 const char* password = "lf0602hf";
 ```
 
 * Credenciales para el escritura de datos en Firebase
-```
+```ino
 #define USER_EMAIL "a01735939@tec.mx"
 #define USER_PASSWORD "a01735939"
 ```
 
 * API Key de la DB en Firebase
-```
+```ino
 #define API_KEY "AIzaSyC6y5rPcMl6RU7kMSaSRhd4m6ccrF0siNs"//AIzaSyAjjTHMIV0y394tayvijhU-aVVcKdkIZxU
 ```
 
 * Definimos el URL de la base de datos
-```
+```ino
 #define DATABASE_URL "https://pipin-ca62a-default-rtdb.firebaseio.com/"
 ```
 
 * Definimos Firebase Data object
-```
+```ino
 FirebaseData fbdo;
 
 FirebaseAuth auth;
@@ -185,7 +185,7 @@ bool signupOK = false;
 ```
 
 Previo a la ejecución de la función loop(), la función setup() se encarga de inicializar las variables, establecer las modalidades de los pines y empezar a utilizar las librerías declaradas. 
-```
+```ino
 void setup() {
   Serial.begin(115200);       // Se incializa el puerto serial con tasa de informacion en 115200 bits/segundos
   dht.begin();                // Se inicializa la lectura del sensor DHT11
@@ -201,7 +201,7 @@ void setup() {
 ```
 
 * Se desplegará información sobre la red WiFi a la que se conectará, así como la dirección MAC. Mientras no se haya establecido la conexión se mostrará una serie de "." en el Output del monitor serial.
-```
+```ino
   Serial.println();
   Serial.print("Connecting to ");
   // Se imprime el ssid de la red declarada
@@ -220,7 +220,7 @@ void setup() {
 ```
 
 * Una vez se haya establecido conexión con la red se configura la conexión con la base de datos a partir de las credenciales declaradas en el código.
-```
+```ino
   Serial.println("");
   Serial.println("WiFi connected");
   Serial.println("IP address: ");
@@ -246,7 +246,7 @@ void setup() {
 ```
 
 * La función segment_display(int) se encarga de configurar los pines designados al display de 7 segmentos de manera que se muestre el dato parámetro siempre y cuando se trate de un número entre 0 y 9. En cualquier otro caso el display desplegará el segmento de en medio: "-".
-```
+```ino
 void segment_display(unsigned char valor){
     switch(valor){
         case 0:
@@ -276,7 +276,7 @@ void segment_display(unsigned char valor){
 ```
 
 Para la obtención de mediciones definimos varias funciones a ser llamadas en la función loop() del archivo .ino . Primeramente, las mediciones referentes a la temperatura y humedad se llevan a cabo en la función sensorTempHum(). 
-```
+```ino
 // Se define el tipo de sensor a utilizar
 #define DHTTYPE DHT11  
 DHT dht(DHT_PIN, DHTTYPE);
@@ -293,7 +293,7 @@ void sensorTempHum(){
 
 De esta misma manera es que decidimos modularizar el código y desarrollamos las siguientes funciones:
 * Función para validar la presencia de llama en cercanía del sensor dedicado:
-```
+```ino
 void sensorFlama(){
   isFlame = digitalRead(FLAMA_PIN);   // Se le asigna a isFlame el valor recibido por el sensor de flama
   if(isFlame==HIGH){
@@ -306,7 +306,7 @@ void sensorFlama(){
 ```
 
 * Función para medir distancia con el sensor ultrasónico:
-```
+```ino
 void sensorDistancia(){
   digitalWrite(TRIG_PIN, HIGH);
   // Genera un delay de 10 microsegundos para la medicion de la distancia
@@ -322,7 +322,7 @@ void sensorDistancia(){
 ```
 
 * Función para validar la existencia de objetos en movimiento en cercanía del sensor dedicado:
-```
+```ino
 void sensorMovimiento(){
   pinStatePrevious = pinStateCurrent;         // Se actualiza el estado anterior de la variable movimiento
   pinStateCurrent = digitalRead(S_MOV_PIN);   // Se actualiza el estado presente de la variable movimiento
@@ -341,7 +341,7 @@ Por último, se presenta la funcion loop(). En esta función las primeras instru
 Todo lo descrito a continuación pertenece a la función loop().
 
 * Se llaman a la funciones dedicadas a las mediciones.
-```
+```ino
 void loop{                  // Aquí empieza loop()
   delay(2000);
   sensorTempHum();
@@ -351,7 +351,7 @@ void loop{                  // Aquí empieza loop()
 ```
 
 * Se valida el establecimiento de la conexion WiFi y el logging-in a la base de datos haya sido exitoso.
-```
+```ino
   if (Firebase.ready() && signupOK && (millis() - sendDataPrevMillis > 15000 || sendDataPrevMillis == 0)) {
     sendDataPrevMillis = millis();
     // Para todas las escrituras de variables, se valida que la escritura haya sido exitosa
@@ -360,7 +360,7 @@ void loop{                  // Aquí empieza loop()
 ```
 
 * Se validan la escritura de las mediciones en la base de datos. Para capturar la temperatura en grados Celsius:
-```
+```ino
     if (Firebase.RTDB.setFloat(&fbdo, "readings/temperaturaC", t)){
       Serial.println("PASSED");
     }
@@ -371,7 +371,7 @@ void loop{                  // Aquí empieza loop()
 ```
 
 * Se valida la captura de la variable f a la database en path readings/temperaturaF:
-```
+```ino
     if (Firebase.RTDB.setFloat(&fbdo, "readings/temperaturaF", f)){
       Serial.println("PASSED");
     }
@@ -382,7 +382,7 @@ void loop{                  // Aquí empieza loop()
 ```
 
 * Se valida la captura de la variable h a la database en path readings/humedad:
-```
+```ino
     if (Firebase.RTDB.setFloat(&fbdo, "readings/humedad", h)){
       Serial.println("PASSED");
     }
@@ -393,7 +393,7 @@ void loop{                  // Aquí empieza loop()
 ```
 
 * Se valida la captura de la variable flama a la database en path readings/isFlame:
-```
+```ino
     //Se manda la variable flama a la database en path readings/isFlame
     if (Firebase.RTDB.setBool(&fbdo, "readings/isFlame", flama)){
       Serial.println("PASSED");
@@ -405,7 +405,7 @@ void loop{                  // Aquí empieza loop()
 ```
 
 * Se valida la captura de la variable movimiento a la database en path readings/movement:
-```
+```ino
     //Se manda la variable movimiento a la database en path readings/movement
     if (Firebase.RTDB.setBool(&fbdo, "readings/movement", movimiento)){
       Serial.println("PASSED");
@@ -417,7 +417,7 @@ void loop{                  // Aquí empieza loop()
 ```
 
 * Se valida la captura de la variable distance_cm a la database en path readings/distance:
-```
+```ino
     // Se manda la variable distance_cm a la database en path readings/distance
     if (Firebase.RTDB.setFloat(&fbdo, "readings/distance", distance_cm)){
       Serial.println("PASSED");
@@ -429,7 +429,7 @@ void loop{                  // Aquí empieza loop()
 ```
 
 * Se valida la lectura de la variable numero de la database en path readings/numero y se llama a la función segment_display con el número leído como parámetro.
-```    
+```ino    
     if (Firebase.RTDB.getString(&fbdo, "/readings/numero")){
       // Se lee la variable en /readings/numero
       numero = fbdo.intData();
